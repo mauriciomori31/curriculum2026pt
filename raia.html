@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Braz Maurício Silva | Gestão de Operações & Varejo | RD Saúde</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #030407;
+            --bg-secondary: #0c0c10;
+            --bg-tertiary: #131318;
+            --bg-card: #1a1a22;
+            --bg-card-hover: #222230;
+            --text-primary: #f4f4f6;
+            --text-secondary: #9898a8;
+            --text-muted: #5c5c6e;
+            --accent: #fb923c;
+            --accent-soft: #fdba74;
+            --accent-glow: rgba(251, 146, 60, 0.25);
+            --accent-glow-strong: rgba(251, 146, 60, 0.4);
+            --accent-gradient: linear-gradient(135deg, #fb923c 0%, #f59e0b 100%);
+            --border: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 255, 255, 0.12);
+            --font-display: 'Sora', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-display);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.65;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Noise Texture */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Glow Effects */
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .glow-orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            top: -200px;
+            right: -100px;
+            opacity: 0.6;
+        }
+
+        .glow-orb-2 {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(251, 146, 60, 0.12) 0%, transparent 70%);
+            bottom: 25%;
+            left: -120px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.25rem 0;
+            background: rgba(3, 4, 7, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            flex-shrink: 0;
+        }
+
+        .nav-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.875rem;
+            color: var(--bg-primary);
+            flex-shrink: 0;
+        }
+
+        .nav-logo-text {
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        .nav-logo-badge {
+            font-size: 0.68rem;
+            background: rgba(251, 146, 60, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(251, 146, 60, 0.3);
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            margin-left: 0.25rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.75rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: none;
+            font-family: var(--font-display);
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: var(--bg-primary);
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-glow-strong);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 112px;
+            padding-bottom: 48px;
+            overflow: hidden;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3.5rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-badges-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(251, 146, 60, 0.1);
+            border: 1px solid rgba(251, 146, 60, 0.25);
+            padding: 0.45rem 0.95rem;
+            border-radius: 100px;
+            font-size: 0.78rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .hero-badge.highlight-badge {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.3);
+            color: #4ade80;
+        }
+
+        .hero-badge i {
+            font-size: 0.62rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 3.75rem;
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.85rem;
+        }
+
+        .hero-title .highlight {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            color: var(--accent-soft);
+            font-weight: 600;
+            margin-bottom: 1.1rem;
+            text-transform: uppercase;
+            font-size: 0.92rem;
+            letter-spacing: 0.1em;
+        }
+
+        .hero-target-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--accent);
+            padding: 0.9rem 1.15rem;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-target-title {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-soft);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .hero-target-text {
+            color: var(--text-primary);
+            font-size: 0.93rem;
+            font-weight: 500;
+            line-height: 1.55;
+        }
+
+        .hero-description {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            line-height: 1.65;
+            margin-bottom: 1.65rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.85rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.15rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 0.35rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+            animation-delay: 0.2s;
+            animation-fill-mode: both;
+        }
+
+        .hero-avatar-wrapper {
+            position: relative;
+            width: 375px;
+            height: 375px;
+        }
+
+        .hero-avatar {
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gradient);
+            border-radius: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-bottom: 1.75rem;
+            font-family: var(--font-display);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 40px 80px -20px rgba(251, 146, 60, 0.45);
+        }
+
+        .hero-avatar .avatar-initials {
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--bg-primary);
+            line-height: 1;
+        }
+
+        .hero-avatar .avatar-tag {
+            margin-top: 0.55rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(3, 4, 7, 0.85);
+            background: rgba(255, 255, 255, 0.35);
+            padding: 0.28rem 0.8rem;
+            border-radius: 100px;
+        }
+
+        .hero-avatar-ring {
+            position: absolute;
+            inset: -20px;
+            border: 2px solid var(--accent);
+            border-radius: 36px;
+            opacity: 0.3;
+            animation: rotate 20s linear infinite;
+        }
+
+        .hero-avatar-ring::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--accent);
+        }
+
+        .hero-floating-card {
+            position: absolute;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 0.9rem 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            z-index: 3;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-floating-card-1 {
+            top: 2%;
+            left: -38px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-floating-card-2 {
+            bottom: 15%;
+            right: -36px;
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 3s;
+        }
+
+        .hero-floating-card-3 {
+            bottom: -30px;
+            left: -20px;
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 1.5s;
+        }
+
+        .floating-card-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(251, 146, 60, 0.12);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .floating-card-info h4 {
+            font-size: 0.86rem;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .floating-card-info p {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        /* Sections */
+        section {
+            padding: 7rem 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-label i {
+            font-size: 0.45rem;
+        }
+
+        .section-title {
+            font-size: 2.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.08rem;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* Diferenciais para Varejo & RD Saúde */
+        #diferenciais {
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.75rem;
+        }
+
+        .diferencial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.25rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .diferencial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .diferencial-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .diferencial-card:hover::before {
+            opacity: 1;
+        }
+
+        .diferencial-header {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .diferencial-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(251, 146, 60, 0.12);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        .diferencial-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .diferencial-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+
+        .diferencial-highlight {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--accent-soft);
+            font-weight: 500;
+        }
+
+        /* Resumo Profissional */
+        #sobre {
+            background: var(--bg-secondary);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .about-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.25rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .about-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent);
+            transform: translateY(-6px);
+        }
+
+        .about-card-icon {
+            width: 54px;
+            height: 54px;
+            background: rgba(251, 146, 60, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .about-card p {
+            color: var(--text-secondary);
+            font-size: 0.925rem;
+            line-height: 1.65;
+        }
+
+        /* Experience Timeline */
+        #experiencia {
+            background: var(--bg-primary);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 0 0 3.25rem 60px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 11px;
+            top: 4px;
+            width: 20px;
+            height: 20px;
+            background: var(--bg-primary);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+        }
+
+        .timeline-item.featured .timeline-dot {
+            background: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.4rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.38rem;
+            font-weight: 700;
+        }
+
+        .timeline-badge {
+            background: rgba(251, 146, 60, 0.12);
+            color: var(--accent);
+            padding: 0.3rem 0.85rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(251, 146, 60, 0.25);
+        }
+
+        .timeline-company {
+            color: var(--accent-soft);
+            margin-bottom: 0.95rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .timeline-tasks {
+            list-style: none;
+        }
+
+        .timeline-tasks li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-secondary);
+            font-size: 0.93rem;
+            line-height: 1.6;
+        }
+
+        .timeline-tasks li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.55rem;
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* Atuação Empreendedora & Tecnologia */
+        #tecnologia {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tech-spotlight {
+            max-width: 960px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(251, 146, 60, 0.08) 0%, var(--bg-card) 55%);
+            border: 1px solid rgba(251, 146, 60, 0.25);
+            border-radius: 24px;
+            padding: 2.75rem;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .tech-spotlight:hover {
+            border-color: var(--accent);
+            box-shadow: 0 20px 45px rgba(251, 146, 60, 0.12);
+        }
+
+        .tech-spotlight-icon {
+            width: 76px;
+            height: 76px;
+            background: var(--accent-gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-primary);
+            font-size: 2rem;
+            box-shadow: 0 12px 30px var(--accent-glow);
+        }
+
+        .tech-spotlight-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .tech-spotlight-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .tech-spotlight-role {
+            color: var(--accent-soft);
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 0.85rem;
+        }
+
+        .tech-spotlight-text {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            line-height: 1.65;
+            margin-bottom: 1.25rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .tech-tag {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--accent-soft);
+            background: rgba(251, 146, 60, 0.1);
+            border: 1px solid rgba(251, 146, 60, 0.22);
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+        }
+
+        /* Competências Grid */
+        .skills-section {
+            background: var(--bg-primary);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .skill-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem 1.75rem;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .skill-item.span-2 {
+            grid-column: span 2;
+        }
+
+        .skill-item:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+            transform: translateY(-3px);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.95rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .skill-icon {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+            flex-shrink: 0;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            font-size: 0.96rem;
+            line-height: 1.4;
+            color: var(--text-primary);
+        }
+
+        .skill-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* Education & Languages */
+        #formacao {
+            background: var(--bg-secondary);
+        }
+
+        .education-group {
+            margin-bottom: 3rem;
+        }
+
+        .education-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .education-group-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-soft);
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .education-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem 1.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .education-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            background: var(--bg-card-hover);
+        }
+
+        .education-info h4 {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .education-info p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .education-badge {
+            padding: 0.35rem 0.8rem;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+
+        .education-badge.completed {
+            background: rgba(34, 197, 94, 0.12);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.25);
+        }
+
+        .education-badge.international {
+            background: rgba(251, 146, 60, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(251, 146, 60, 0.3);
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .language-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.25rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .language-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .language-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .language-flag {
+            font-size: 1.5rem;
+        }
+
+        .language-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .language-level {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.82rem;
+            background: rgba(251, 146, 60, 0.1);
+            border: 1px solid rgba(251, 146, 60, 0.22);
+            padding: 0.25rem 0.7rem;
+            border-radius: 100px;
+        }
+
+        /* Contact */
+        .contact-section {
+            background: var(--bg-primary);
+            text-align: center;
+        }
+
+        .contact-cards {
+            display: flex;
+            justify-content: center;
+            gap: 1.15rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.2rem 1.8rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(251, 146, 60, 0.2);
+        }
+
+        .contact-card i {
+            font-size: 1.3rem;
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            background: var(--bg-primary);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-badges-wrapper {
+                justify-content: center;
+            }
+
+            .hero-title {
+                font-size: 3.2rem;
+            }
+
+            .hero-target-box {
+                text-align: left;
+                max-width: 640px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-description {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .diferenciais-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skill-item.span-2 {
+                grid-column: span 2;
+            }
+
+            .languages-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-logo-badge {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2.6rem;
+            }
+
+            .section-title {
+                font-size: 2.1rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-item.span-2 {
+                grid-column: span 1;
+            }
+
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tech-spotlight {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+                text-align: left;
+            }
+
+            .timeline::before {
+                left: 0;
+            }
+
+            .timeline-item {
+                padding-left: 30px;
+            }
+
+            .timeline-dot {
+                left: -9px;
+            }
+        }
+
+        /* Print / PDF Styles */
+        @media print {
+            nav { display: none !important; }
+            body::before { display: none !important; }
+            .glow-orb { display: none !important; }
+            body {
+                background: #ffffff !important;
+                color: #111827 !important;
+                font-size: 10pt;
+                line-height: 1.45;
+            }
+            header {
+                min-height: auto !important;
+                padding-top: 10px !important;
+                padding-bottom: 14px !important;
+            }
+            .hero {
+                grid-template-columns: 1fr !important;
+                gap: 0 !important;
+                text-align: left !important;
+            }
+            .hero-badges-wrapper {
+                justify-content: flex-start !important;
+                margin-bottom: 0.65rem !important;
+            }
+            .hero-badge {
+                background: #ffedd5 !important;
+                color: #c2410c !important;
+                border: 1px solid #fdba74 !important;
+                font-size: 7.5pt !important;
+                padding: 0.25rem 0.65rem !important;
+            }
+            .hero-badge.highlight-badge {
+                background: #dcfce7 !important;
+                color: #15803d !important;
+                border: 1px solid #86efac !important;
+            }
+            .hero-visual { display: none !important; }
+            .hero-buttons { display: none !important; }
+            .hero-title {
+                font-size: 22pt !important;
+                color: #111827 !important;
+                margin-bottom: 0.25rem !important;
+            }
+            .hero-title br { display: none; }
+            .hero-title .highlight {
+                color: #c2410c !important;
+                -webkit-text-fill-color: initial !important;
+                margin-left: 0.3rem;
+            }
+            .hero-subtitle {
+                color: #c2410c !important;
+                font-size: 10pt !important;
+                margin-bottom: 0.7rem !important;
+            }
+            .hero-target-box {
+                background: #f8fafc !important;
+                border: 1px solid #e2e8f0 !important;
+                border-left: 4px solid #ea580c !important;
+                padding: 0.7rem 1rem !important;
+                margin-bottom: 0.7rem !important;
+                max-width: 100% !important;
+            }
+            .hero-target-title {
+                color: #ea580c !important;
+                font-size: 8pt !important;
+            }
+            .hero-target-text {
+                color: #1e293b !important;
+                font-size: 9.5pt !important;
+            }
+            .hero-description {
+                color: #334155 !important;
+                font-size: 9pt !important;
+                margin-bottom: 0.85rem !important;
+            }
+            .hero-stats {
+                justify-content: flex-start !important;
+                gap: 2rem !important;
+                padding-top: 0.65rem !important;
+                border-color: #e2e8f0 !important;
+            }
+            .stat-number {
+                color: #ea580c !important;
+                font-size: 15pt !important;
+            }
+            .stat-label {
+                color: #64748b !important;
+                font-size: 7pt !important;
+            }
+            section {
+                padding: 16px 0 !important;
+                background: transparent !important;
+                border: none !important;
+                page-break-inside: auto;
+            }
+            .section-header {
+                margin-bottom: 14px !important;
+                text-align: left !important;
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+            #experiencia {
+                break-before: page;
+                page-break-before: always;
+            }
+            .section-label {
+                display: none !important;
+            }
+            .section-title {
+                font-size: 13.5pt !important;
+                color: #0f172a !important;
+                margin-bottom: 0.2rem !important;
+                border-bottom: 2px solid #fdba74;
+                padding-bottom: 3px;
+                display: inline-block;
+            }
+            .section-subtitle {
+                color: #64748b !important;
+                font-size: 8.5pt !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
+            .diferenciais-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px !important;
+            }
+            .about-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 10px !important;
+                max-width: 100% !important;
+            }
+            .diferencial-card, .about-card, .skill-item, .education-card, .language-card, .tech-spotlight {
+                background: #f8fafc !important;
+                border: 1px solid #e2e8f0 !important;
+                box-shadow: none !important;
+                color: #1e293b !important;
+                padding: 12px 14px !important;
+                page-break-inside: avoid;
+            }
+            .diferencial-header {
+                gap: 0.7rem !important;
+                margin-bottom: 0.45rem !important;
+            }
+            .diferencial-icon, .about-card-icon {
+                width: 30px !important;
+                height: 30px !important;
+                font-size: 0.95rem !important;
+                background: #ffedd5 !important;
+                color: #ea580c !important;
+                margin-bottom: 0.5rem !important;
+            }
+            .diferencial-card h3, .about-card h3, .tech-spotlight-title {
+                font-size: 10pt !important;
+                color: #0f172a !important;
+            }
+            .diferencial-card p, .about-card p, .skill-desc, .tech-spotlight-text {
+                font-size: 8.2pt !important;
+                color: #334155 !important;
+                line-height: 1.4 !important;
+            }
+            .diferencial-highlight {
+                font-size: 7.8pt !important;
+                color: #c2410c !important;
+                margin-top: 0.45rem !important;
+                padding-top: 0.45rem !important;
+                border-color: #e2e8f0 !important;
+            }
+            .timeline {
+                max-width: 100% !important;
+                margin: 0 !important;
+            }
+            .timeline::before {
+                background: #cbd5e1 !important;
+                left: 10px !important;
+            }
+            .timeline-dot {
+                border-color: #ea580c !important;
+                background: #fff !important;
+                left: 2px !important;
+                width: 16px !important;
+                height: 16px !important;
+            }
+            .timeline-item.featured .timeline-dot {
+                background: #ea580c !important;
+                box-shadow: none !important;
+            }
+            .timeline-item {
+                padding: 0 0 1rem 32px !important;
+                page-break-inside: avoid;
+            }
+            .timeline-title {
+                color: #0f172a !important;
+                font-size: 10.5pt !important;
+            }
+            .timeline-company {
+                color: #c2410c !important;
+                font-size: 8.8pt !important;
+                margin-bottom: 0.35rem !important;
+            }
+            .timeline-tasks li {
+                color: #334155 !important;
+                font-size: 8.3pt !important;
+                line-height: 1.42 !important;
+                margin-bottom: 0.2rem !important;
+            }
+            .timeline-badge {
+                background: #ffedd5 !important;
+                color: #c2410c !important;
+                border: 1px solid #fed7aa !important;
+                font-size: 7.3pt !important;
+                padding: 0.15rem 0.5rem !important;
+            }
+            .tech-spotlight {
+                grid-template-columns: auto 1fr !important;
+                gap: 1rem !important;
+                padding: 14px 16px !important;
+            }
+            .tech-spotlight-icon {
+                width: 44px !important;
+                height: 44px !important;
+                font-size: 1.2rem !important;
+                box-shadow: none !important;
+            }
+            .tech-spotlight-role {
+                color: #c2410c !important;
+                font-size: 8.5pt !important;
+                margin-bottom: 0.35rem !important;
+            }
+            .tech-tag {
+                background: #ffedd5 !important;
+                color: #c2410c !important;
+                border: 1px solid #fdba74 !important;
+                font-size: 7pt !important;
+                padding: 0.18rem 0.5rem !important;
+            }
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 8px !important;
+            }
+            .skill-item.span-2 {
+                grid-column: span 2 !important;
+            }
+            .skill-name {
+                font-size: 8.4pt !important;
+                color: #0f172a !important;
+            }
+            .skill-header {
+                margin-bottom: 0.3rem !important;
+            }
+            .education-group {
+                margin-bottom: 1rem !important;
+            }
+            .education-group-title {
+                font-size: 10pt !important;
+                color: #ea580c !important;
+                margin-bottom: 0.5rem !important;
+            }
+            .education-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+            }
+            .education-info h4 {
+                font-size: 8.8pt !important;
+                color: #0f172a !important;
+            }
+            .education-info p {
+                font-size: 7.8pt !important;
+                color: #64748b !important;
+            }
+            .education-badge {
+                font-size: 6.5pt !important;
+                padding: 0.18rem 0.5rem !important;
+            }
+            .education-badge.international {
+                background: #ffedd5 !important;
+                color: #c2410c !important;
+                border: 1px solid #fdba74 !important;
+            }
+            .education-badge.completed {
+                background: #dcfce7 !important;
+                color: #15803d !important;
+                border: 1px solid #86efac !important;
+            }
+            .languages-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 8px !important;
+                max-width: 100% !important;
+            }
+            .language-name {
+                color: #0f172a !important;
+                font-size: 8.5pt !important;
+            }
+            .language-level {
+                background: #ffedd5 !important;
+                color: #c2410c !important;
+                font-size: 7.3pt !important;
+            }
+            .contact-section {
+                display: block !important;
+                padding: 12px 0 !important;
+                text-align: left !important;
+            }
+            .contact-cards { display: none !important; }
+            .pdf-contact-info {
+                display: block !important;
+                margin-top: 0.4rem;
+                color: #1e293b !important;
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                padding: 10px 14px;
+                border-radius: 8px;
+            }
+            .pdf-contact-info p {
+                font-size: 8.3pt !important;
+                margin: 0.15rem 0 !important;
+            }
+            .pdf-contact-info strong {
+                color: #c2410c !important;
+            }
+            footer { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Glow Orbs -->
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#hero" class="nav-logo">
+                <div class="nav-logo-icon">BM</div>
+                <span class="nav-logo-text">Braz Maurício</span>
+                <span class="nav-logo-badge">RD Saúde</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#diferenciais">Pilares</a></li>
+                <li><a href="#experiencia">Experiência</a></li>
+                <li><a href="#competencias">Competências</a></li>
+                <li><a href="#formacao">Formação</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="https://linkedin.com/in/mauricio-mori-640218b5" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://wa.me/5519992453368?text=Ol%C3%A1%20Braz%2C%20vimos%20seu%20curr%C3%ADculo%20para%20a%20RD%20Sa%C3%BAde%20(Droga%20Raia%2FDrogasil)" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    <i class="fab fa-whatsapp"></i>
+                    Fale Comigo
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header id="hero">
+        <div class="container">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-badges-wrapper">
+                        <div class="hero-badge highlight-badge">
+                            <i class="fas fa-circle"></i>
+                            Indaiatuba/SP • Disponibilidade Imediata
+                        </div>
+                        <div class="hero-badge">
+                            <i class="fas fa-briefcase"></i>
+                            RD Saúde • Droga Raia / Drogasil
+                        </div>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Braz Maurício<br>
+                        <span class="highlight">Silva</span>
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        Gestão de Operações | Varejo | Liderança de Equipes
+                    </p>
+
+                    <div class="hero-target-box">
+                        <div class="hero-target-title"><i class="fas fa-bullseye"></i> Objetivo Profissional</div>
+                        <div class="hero-target-text">
+                            Atuar em posições de liderança operacional, gestão de loja ou supervisão na <strong>RD Saúde (Droga Raia/Drogasil)</strong>, contribuindo para a excelência no atendimento, desenvolvimento de equipes, eficiência dos processos e alcance de resultados.
+                        </div>
+                    </div>
+
+                    <p class="hero-description">
+                        Executivo com mais de 25 anos em gestão empresarial, varejo alimentar, operações de atendimento e liderança de equipes. Combina vivência estratégica em mais de 30 cidades com experiência prática de loja — de gerente de 3 unidades próprias à atuação recente no varejo, com promoção de Operador de Caixa a Fiscal de Caixas em pouco mais de 30 dias.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="https://wa.me/5519992453368?text=Ol%C3%A1%20Braz%2C%20vimos%20seu%20curr%C3%ADculo%20para%20a%20RD%20Sa%C3%BAde%20(Droga%20Raia%2FDrogasil)" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            <i class="fab fa-whatsapp"></i>
+                            (19) 99245-3368
+                        </a>
+                        <a href="mailto:mauriciomori31@gmail.com" class="btn btn-secondary">
+                            <i class="fas fa-envelope"></i>
+                            mauriciomori31@gmail.com
+                        </a>
+                        <a href="assets/Curriculo_Braz_Mauricio_Silva_RD_Saude.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                            <i class="fas fa-file-pdf"></i>
+                            Currículo PDF
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-number">25+</div>
+                            <div class="stat-label">Anos de Gestão</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">200+</div>
+                            <div class="stat-label">Profissionais</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">30+</div>
+                            <div class="stat-label">Cidades Atendidas</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">30d</div>
+                            <div class="stat-label">Promoção no Varejo</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-avatar-wrapper">
+                        <div class="hero-avatar-ring"></div>
+                        <div class="hero-avatar">
+                            <div class="avatar-initials">BM</div>
+                            <span class="avatar-tag">Retail Operations</span>
+                        </div>
+
+                        <div class="hero-floating-card hero-floating-card-1">
+                            <div class="floating-card-icon">
+                                <i class="fas fa-cash-register"></i>
+                            </div>
+                            <div class="floating-card-info">
+                                <h4>Varejo & Frente de Caixa</h4>
+                                <p>Covabra — Fiscal de Caixas</p>
+                            </div>
+                        </div>
+
+                        <div class="hero-floating-card hero-floating-card-2">
+                            <div class="floating-card-icon">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <div class="floating-card-info">
+                                <h4>Gestão Multilojas</h4>
+                                <p>3 Lojas Próprias em SP</p>
+                            </div>
+                        </div>
+
+                        <div class="hero-floating-card hero-floating-card-3">
+                            <div class="floating-card-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="floating-card-info">
+                                <h4>Liderança de Escala</h4>
+                                <p>+200 Profissionais • +30 Cidades</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Pilares para Operações na RD Saúde -->
+        <section id="diferenciais">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">
+                        <i class="fas fa-circle"></i>
+                        Proposta de Valor
+                    </div>
+                    <h2 class="section-title">Pilares para Operações na RD Saúde</h2>
+                    <p class="section-subtitle">
+                        Liderança presente no chão de loja, orientação a pessoas, disciplina de processos e foco em resultados consistentes
+                    </p>
+                </div>
+
+                <div class="diferenciais-grid">
+                    <div class="diferencial-card">
+                        <div class="diferencial-header">
+                            <div class="diferencial-icon">
+                                <i class="fas fa-heart-pulse"></i>
+                            </div>
+                            <h3>Excelência no Atendimento & Pessoas</h3>
+                        </div>
+                        <p>
+                            Perfil fortemente orientado a pessoas e à qualidade da experiência do cliente. Vivência atual na linha de frente do varejo acompanhando operações de caixa, organizando o atendimento e dando suporte direto à equipe na resolução rápida de ocorrências.
+                        </p>
+                        <div class="diferencial-highlight">
+                            <i class="fas fa-check-circle"></i> Acolhimento, agilidade na frente de loja e cuidado com o cliente.
+                        </div>
+                    </div>
+
+                    <div class="diferencial-card">
+                        <div class="diferencial-header">
+                            <div class="diferencial-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Rotinas, Indicadores & Metas</h3>
+                        </div>
+                        <p>
+                            Histórico consistente conduzindo metas, processos e rotinas operacionais tanto na gestão simultânea de três lojas próprias quanto na direção de operações em mais de 30 cidades. Visão analítica voltada à eficiência e melhoria contínua.
+                        </p>
+                        <div class="diferencial-highlight">
+                            <i class="fas fa-check-circle"></i> Disciplina operacional, leitura de indicadores e foco em resultado.
+                        </div>
+                    </div>
+
+                    <div class="diferencial-card">
+                        <div class="diferencial-header">
+                            <div class="diferencial-icon">
+                                <i class="fas fa-boxes-stacked"></i>
+                            </div>
+                            <h3>Gestão de Recursos, Estoque & Custos</h3>
+                        </div>
+                        <p>
+                            Sólida responsabilidade administrativa e financeira construída ao longo de mais de 25 anos, somada à gestão integral de compras, fornecedores, estoque, custos e padrões de qualidade em operações de atendimento ao público.
+                        </p>
+                        <div class="diferencial-highlight">
+                            <i class="fas fa-check-circle"></i> Visão de dono aplicada à rentabilidade e organização da loja.
+                        </div>
+                    </div>
+
+                    <div class="diferencial-card">
+                        <div class="diferencial-header">
+                            <div class="diferencial-icon">
+                                <i class="fas fa-arrow-trend-up"></i>
+                            </div>
+                            <h3>Cultura & Trajetória de Crescimento</h3>
+                        </div>
+                        <p>
+                            Total disponibilidade para conhecer de perto a operação, a cultura e os padrões da <strong>RD Saúde (Droga Raia/Drogasil)</strong>. Disposição comprovada para começar pela rotina prática e construir uma trajetória sólida de contribuição e crescimento.
+                        </p>
+                        <div class="diferencial-highlight">
+                            <i class="fas fa-check-circle"></i> Aprendizado rápido (promovido em 30 dias no varejo) + maturidade executiva.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resumo Profissional -->
+        <section id="sobre">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">
+                        <i class="fas fa-circle"></i>
+                        Resumo Profissional
+                    </div>
+                    <h2 class="section-title">Visão Executiva com Ritmo de Loja</h2>
+                    <p class="section-subtitle">
+                        Trajetória que une sólida gestão empresarial à experiência prática no varejo e liderança próxima de equipes
+                    </p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="about-card-icon">
+                            <i class="fas fa-building-columns"></i>
+                        </div>
+                        <h3>Gestão Empresarial em Escala</h3>
+                        <p>
+                            Mais de 25 anos à frente de empresa de telecomunicações, com responsabilidade direta por gestão administrativa, financeira e operacional, infraestrutura em mais de 30 cidades e coordenação de equipes próprias e terceirizadas.
+                        </p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-card-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3>Vivência Recente no Varejo</h3>
+                        <p>
+                            Experiência anterior como gerente de três lojas próprias de alimentação, somada à atuação atual no varejo supermercadista no Covabra — com ingresso como Operador de Caixa e promoção a Fiscal de Caixas em pouco mais de 30 dias.
+                        </p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-card-icon">
+                            <i class="fas fa-users-gear"></i>
+                        </div>
+                        <h3>Pessoas, Organização & Solução</h3>
+                        <p>
+                            Perfil orientado a pessoas, organização de rotinas, acompanhamento de indicadores, qualidade de atendimento e solução ágil de problemas no dia a dia operacional, mantendo a equipe engajada e alinhada aos padrões.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experiência Profissional -->
+        <section id="experiencia">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">
+                        <i class="fas fa-circle"></i>
+                        Trajetória
+                    </div>
+                    <h2 class="section-title">Experiência Profissional</h2>
+                    <p class="section-subtitle">
+                        Histórico comprovado em varejo, liderança de equipes, gestão de múltiplas unidades e operações de grande porte
+                    </p>
+                </div>
+
+                <div class="timeline">
+                    <!-- Covabra Supermercados -->
+                    <div class="timeline-item featured">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-header">
+                            <h3 class="timeline-title">Fiscal de Caixas</h3>
+                            <span class="timeline-badge">Maio/2026 – Atual</span>
+                        </div>
+                        <div class="timeline-company">
+                            <i class="fas fa-cart-shopping"></i> COVABRA SUPERMERCADOS — Indaiatuba/SP
+                        </div>
+                        <ul class="timeline-tasks">
+                            <li>Ingresso como Operador de Caixa, com <strong>promoção a Fiscal de Caixas em pouco mais de 30 dias</strong> pelo desempenho, disciplina e postura de liderança.</li>
+                            <li>Atuação direta na rotina de frente de caixa, suporte operacional contínuo à equipe e orientação de procedimentos.</li>
+                            <li>Organização do fluxo de atendimento ao cliente e acompanhamento ativo das operações diárias da loja.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Netwis Telecom -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-header">
+                            <h3 class="timeline-title">CEO / Diretor Executivo</h3>
+                            <span class="timeline-badge">25 anos</span>
+                        </div>
+                        <div class="timeline-company">
+                            <i class="fas fa-network-wired"></i> NETWIS TELECOM — Região Metropolitana de Campinas/SP
+                        </div>
+                        <ul class="timeline-tasks">
+                            <li>Gestão estratégica, administrativa, financeira e operacional integral da companhia.</li>
+                            <li>Responsabilidade por operações de telecomunicações e infraestrutura de redes em <strong>mais de 30 cidades</strong>.</li>
+                            <li>Coordenação de equipes próprias e terceirizadas em estruturas de trabalho <strong>superiores a 200 profissionais</strong>.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Jack Alimentos -->
+                    <div class="timeline-item featured">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-header">
+                            <h3 class="timeline-title">Trainee, Encarregado e Gerente de Lojas</h3>
+                            <span class="timeline-badge">1986 – 1990</span>
+                        </div>
+                        <div class="timeline-company">
+                            <i class="fas fa-store"></i> JACK ALIMENTOS — São Paulo/SP
+                        </div>
+                        <ul class="timeline-tasks">
+                            <li>Evolução acelerada de trainee a <strong>gerente de três lojas próprias</strong> em São Paulo: <strong>Praça Panamericana</strong>, <strong>Alameda Santos</strong> e <strong>Avenida dos Bandeirantes</strong>.</li>
+                            <li>Gestão completa de equipes, atendimento ao cliente em alto volume e execução disciplinada de rotinas operacionais.</li>
+                            <li>Controle de estoque, manutenção de padrões de qualidade e foco direto no alcance de resultados das unidades.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Éclair Noir -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-header">
+                            <h3 class="timeline-title">Fundador e Gestor</h3>
+                            <span class="timeline-badge">Negócio Próprio</span>
+                        </div>
+                        <div class="timeline-company">
+                            <i class="fas fa-cookie-bite"></i> ÉCLAIR NOIR — Confeitaria Francesa
+                        </div>
+                        <ul class="timeline-tasks">
+                            <li>Gestão integral de negócio próprio de confeitaria francesa, liderando equipe de <strong>oito colaboradores</strong>.</li>
+                            <li>Responsabilidade direta por administração, compras, controle de custos, estoque, produção, atendimento ao cliente e padrões de qualidade.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Grupo Familiar de Padarias -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-header">
+                            <h3 class="timeline-title">Vivência em Gestão Administrativa e Operacional</h3>
+                            <span class="timeline-badge">10 Unidades — ABCD</span>
+                        </div>
+                        <div class="timeline-company">
+                            <i class="fas fa-bread-slice"></i> GRUPO FAMILIAR DE PADARIAS — Região do ABCD Paulista
+                        </div>
+                        <ul class="timeline-tasks">
+                            <li>Participação no contexto administrativo e operacional de grupo familiar com <strong>dez padarias</strong> na região do ABCD paulista.</li>
+                            <li>Base prática em rotinas de varejo, atendimento diário ao público, organização de loja e operação de estabelecimentos comerciais.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Atuação Empreendedora e Tecnologia -->
+        <section id="tecnologia">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">
+                        <i class="fas fa-circle"></i>
+                        Inovação & Eficiência
+                    </div>
+                    <h2 class="section-title">Atuação Empreendedora e Tecnologia</h2>
+                    <p class="section-subtitle">
+                        Tecnologia aplicada à produtividade, organização de processos e inteligência operacional
+                    </p>
+                </div>
+
+                <div class="tech-spotlight">
+                    <div class="tech-spotlight-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div>
+                        <div class="tech-spotlight-meta">
+                            <h3 class="tech-spotlight-title">NETWIX INTELLIGENCE</h3>
+                            <span class="timeline-badge">Fundador | 2023 – Atual</span>
+                        </div>
+                        <div class="tech-spotlight-role">Automação, Inteligência Artificial & Produtividade Empresarial</div>
+                        <p class="tech-spotlight-text">
+                            Desenvolvimento de soluções de automação e inteligência artificial aplicadas à produtividade e aos processos empresariais. Experiência que agrega agilidade analítica, domínio de ferramentas digitais e visão moderna para apoiar indicadores, rotinas e eficiência no ambiente de loja.
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Automação de Processos</span>
+                            <span class="tech-tag">IA Aplicada à Produtividade</span>
+                            <span class="tech-tag">Análise de Indicadores</span>
+                            <span class="tech-tag">Eficiência Operacional</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Competências -->
+        <section id="competencias" class="skills-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">
+                        <i class="fas fa-circle"></i>
+                        Habilidades
+                    </div>
+                    <h2 class="section-title">Competências-Chave</h2>
+                    <p class="section-subtitle">
+                        Domínio integrado de liderança, operação de loja, atendimento, processos e resultados
+                    </p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <i class="fas fa-user-group skill-icon"></i>
+                            <span class="skill-name">Liderança e desenvolvimento de equipes</span>
+                        </div>
+                        <p class="skill-desc">
+                            Acompanhamento próximo, orientação diária, formação de colaboradores e engajamento de times focados em resultado.
+                        </p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <i class="fas fa-store skill-icon"></i>
+                            <span class="skill-name">Gestão de loja e operações</span>
+                        </div>
+                        <p class="skill-desc">
+                            Condução de rotinas de abertura, operação e fechamento, escalas, padrão visual e fluidez do ambiente comercial.
+                        </p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <i class="fas fa-face-smile skill-icon"></i>
+                            <span class="skill-name">Atendimento e experiência do cliente</span>
+                        </div>
+                        <p class="skill-desc">
+                            Atendimento humanizado, escuta ativa, agilidade e cuidado com a jornada completa do cliente na unidade.
+                        </p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <i class="fas fa-cash-register skill-icon"></i>
+                            <span class="skill-name">Frente de caixa</span>
+                        </div>
+                        <p class="skill-desc">
+                            Experiência atual como Fiscal de Caixas no suporte aos operadores, conferência, procedimentos e agilidade em filas.
+                        </p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <i class="fas fa-clipboard-list skill-icon"></i>
+                            <span class="skill-name">Organização de processos e rotinas</span>
+                        </div>
+                        <p class="skill-desc">
+                            Disciplina na execução de padrões corporativos, checklists operacionais e alinhamento constante da equipe.
+                        </p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <i class="fas fa-bullseye skill-icon"></i>
+                            <span class="skill-name">Indicadores e metas</span>
+                        </div>
+                        <p class="skill-desc">
+                            Acompanhamento de KPIs operacionais e comerciais, leitura de desvios e ações práticas para cumprimento de metas.
+                        </p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <i class="fas fa-coins skill-icon"></i>
+                            <span class="skill-name">Gestão de custos e recursos</span>
+                        </div>
+                        <p class="skill-desc">
+                            Controle orçamentário, prevenção de perdas, alocação eficiente de recursos e responsabilidade direta por resultados.
+                        </p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <i class="fas fa-boxes-stacked skill-icon"></i>
+                            <span class="skill-name">Estoque e fornecedores</span>
+                        </div>
+                        <p class="skill-desc">
+                            Organização e giro de estoque, controle de reposição, compras e relacionamento estruturado com fornecedores.
+                        </p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <i class="fas fa-shield-halved skill-icon"></i>
+                            <span class="skill-name">Resolução de problemas</span>
+                        </div>
+                        <p class="skill-desc">
+                            Equilíbrio e tomada de decisão rápida diante de ocorrências operacionais, imprevistos e demandas de pico.
+                        </p>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <i class="fas fa-arrows-rotate skill-icon"></i>
+                            <span class="skill-name">Melhoria contínua</span>
+                        </div>
+                        <p class="skill-desc">
+                            Identificação constante de gargalos e oportunidades de ganho de eficiência nos fluxos de trabalho da loja.
+                        </p>
+                    </div>
+
+                    <div class="skill-item span-2">
+                        <div class="skill-header">
+                            <i class="fas fa-laptop-code skill-icon"></i>
+                            <span class="skill-name">Tecnologia aplicada à operação</span>
+                        </div>
+                        <p class="skill-desc">
+                            Facilidade com sistemas de gestão, ferramentas digitais, automação e análise de dados para simplificar rotinas administrativas, acelerar diagnósticos de indicadores e potencializar a produtividade da equipe no varejo moderno.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formação, Qualificações e Idiomas -->
+        <section id="formacao">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">
+                        <i class="fas fa-circle"></i>
+                        Qualificação
+                    </div>
+                    <h2 class="section-title">Formação, Qualificações & Idiomas</h2>
+                    <p class="section-subtitle">
+                        Sólida base acadêmica em tecnologia, gestão e formação internacional de excelência
+                    </p>
+                </div>
+
+                <!-- Formação Superior & Tecnologia -->
+                <div class="education-group">
+                    <div class="education-group-title">
+                        <i class="fas fa-graduation-cap"></i>
+                        Formação Acadêmica & Tecnologia
+                    </div>
+                    <div class="education-grid">
+                        <div class="education-card">
+                            <div class="education-info">
+                                <h4>Sistemas de Informação e Redes de Computadores</h4>
+                                <p>Universidade Max Planck</p>
+                            </div>
+                            <span class="education-badge completed">Concluído</span>
+                        </div>
+
+                        <div class="education-card">
+                            <div class="education-info">
+                                <h4>Pós-graduação em Cybersecurity</h4>
+                                <p>Faculdade Metropolitana</p>
+                            </div>
+                            <span class="education-badge completed">Concluído</span>
+                        </div>
+
+                        <div class="education-card">
+                            <div class="education-info">
+                                <h4>Engenharia de Prompt com Inteligência Artificial</h4>
+                                <p>Universidade EXAME</p>
+                            </div>
+                            <span class="education-badge completed">Concluído</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Qualificações Internacionais -->
+                <div class="education-group">
+                    <div class="education-group-title">
+                        <i class="fas fa-award"></i>
+                        Qualificações Internacionais
+                    </div>
+                    <div class="education-grid">
+                        <div class="education-card">
+                            <div class="education-info">
+                                <h4>Pâtisserie</h4>
+                                <p>Le Cordon Bleu</p>
+                            </div>
+                            <span class="education-badge international">Internacional</span>
+                        </div>
+
+                        <div class="education-card">
+                            <div class="education-info">
+                                <h4>Especialização em Choux</h4>
+                                <p>International Culinary Academy, Kiev</p>
+                            </div>
+                            <span class="education-badge international">Internacional</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Idiomas -->
+                <div class="education-group">
+                    <div class="education-group-title">
+                        <i class="fas fa-language"></i>
+                        Idiomas
+                    </div>
+                    <div class="languages-grid">
+                        <div class="language-card">
+                            <div class="language-left">
+                                <span class="language-flag">🇺🇸</span>
+                                <span class="language-name">Inglês</span>
+                            </div>
+                            <span class="language-level">Intermediário</span>
+                        </div>
+                        <div class="language-card">
+                            <div class="language-left">
+                                <span class="language-flag">🇪🇸</span>
+                                <span class="language-name">Espanhol</span>
+                            </div>
+                            <span class="language-level">Intermediário</span>
+                        </div>
+                        <div class="language-card">
+                            <div class="language-left">
+                                <span class="language-flag">🇮🇹</span>
+                                <span class="language-name">Italiano</span>
+                            </div>
+                            <span class="language-level">Intermediário</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato -->
+        <section id="contato" class="contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">
+                        <i class="fas fa-circle"></i>
+                        Contato Direto
+                    </div>
+                    <h2 class="section-title">Vamos Conversar?</h2>
+                    <p class="section-subtitle">
+                        À disposição para entrevistas e conversas com a equipe de recrutamento e liderança da RD Saúde (Droga Raia/Drogasil)
+                    </p>
+                </div>
+
+                <div class="contact-cards">
+                    <a href="https://wa.me/5519992453368?text=Ol%C3%A1%20Braz%2C%20vimos%20seu%20curr%C3%ADculo%20para%20a%20RD%20Sa%C3%BAde%20(Droga%20Raia%2FDrogasil)" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>(19) 99245-3368</span>
+                    </a>
+
+                    <a href="mailto:mauriciomori31@gmail.com" class="contact-card">
+                        <i class="fas fa-envelope"></i>
+                        <span>mauriciomori31@gmail.com</span>
+                    </a>
+
+                    <a href="https://linkedin.com/in/mauricio-mori-640218b5" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <i class="fab fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+
+                    <a href="assets/Curriculo_Braz_Mauricio_Silva_RD_Saude.pdf" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Baixar Currículo (PDF)</span>
+                    </a>
+                </div>
+
+                <!-- Info para PDF -->
+                <div class="pdf-contact-info" style="display: none;">
+                    <p><strong>Candidato:</strong> Braz Maurício Silva | Gestão de Operações, Varejo e Liderança de Equipes</p>
+                    <p><strong>Objetivo:</strong> RD Saúde (Droga Raia/Drogasil) — Liderança Operacional, Gestão de Loja ou Supervisão</p>
+                    <p><strong>Localização:</strong> Indaiatuba/SP | <strong>WhatsApp:</strong> (19) 99245-3368 | <strong>Email:</strong> mauriciomori31@gmail.com</p>
+                    <p><strong>LinkedIn:</strong> linkedin.com/in/mauricio-mori-640218b5</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 – Braz Maurício Silva · Apresentação Especial para a RD Saúde (Droga Raia / Drogasil)</p>
+        </div>
+    </footer>
+</body>
+</html>

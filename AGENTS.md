@@ -10,12 +10,15 @@ Personal curriculum/landing page for Braz Maurício Silva (Executivo em Tecnolog
 |------|---------|
 | `index.html` | Main landing page (deployed to Vercel) |
 | `nutri.html` | Apresentação personalizada para o Grupo Nutri (Food Service & Operações) |
+| `raia.html` | Apresentação personalizada para a RD Saúde — Droga Raia / Drogasil (`/raia`) |
 | `landing/landing.html` | Backup version |
 | `curriculum/curriculum.html` | Spanish version |
 | `curriculum-braz-mauricio.pdf` | PDF export |
 | `curriculum-nutri-braz-mauricio.pdf` | PDF export para o Grupo Nutri |
+| `curriculum-raia-braz-mauricio.pdf` | PDF export para a RD Saúde (`/raia`) |
 | `html_to_pdf.py` | PDF generator script |
 | `html_to_pdf_nutri.py` | PDF generator script para a página Nutri |
+| `html_to_pdf_raia.py` | PDF generator script para a página RD Saúde (`/raia`) |
 
 ## Developer Commands
 
