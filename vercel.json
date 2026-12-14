@@ -3,6 +3,7 @@
   "rewrites": [
     { "source": "/nutri", "destination": "/nutri.html" },
     { "source": "/raia", "destination": "/raia.html" },
+    { "source": "/operacoes", "destination": "/operacoes.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
